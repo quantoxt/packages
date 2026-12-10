@@ -111,7 +111,7 @@ for (const r of kept) {
 if (seen.has('@nuxtjs/seo')) seen.set('@nuxtjs/seo', '@nuxtjs/seo@~6.0.1')
 
 // Latest versions for the base toolchain.
-const view = (pkg) => execSync(`npm view ${pkg} version`, { encoding: 'utf8' }).trim()
+const view = (pkg) => execSync(`npm view ${pkg} version --prefer-online`, { encoding: 'utf8' }).trim()
 const nuxtVersion = view('nuxt')
 const vueMajor = view('vue').split('.')[0]
 const vueRouterMajor = view('vue-router').split('.')[0]
@@ -218,7 +218,7 @@ config += `
 `
 writeFileSync(join(dir, 'nuxt.config.ts'), config)
 
-sh('npm install', dir)
+sh('npm install --prefer-online', dir)
 // Explicit prepare as well: belt and braces for module type generation.
 sh('npx nuxt prepare', dir)
 
