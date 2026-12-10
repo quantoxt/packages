@@ -92,7 +92,12 @@ mkdirSync(dir, { recursive: true })
 // Preset is a dependency of this package, so its map.json ships with us.
 const presetPkg = dirname(require.resolve('quantoxt-agent-presets'))
 const map = JSON.parse(readFileSync(join(presetPkg, '..', 'preset', 'map.json'), 'utf8'))
-const skips = new Set((map.profiles[profile] || { skips: [] }).skips)
+let skips = new Set()
+if (map.profiles && map.profiles[profile]) {
+  skips = new Set(map.profiles[profile].skips || [])
+} else {
+  console.warn('WARNING: presets copy has no profiles; installing everything (full-stack equivalent). Clear npx cache and retry for profile support: rm -rf ~/.npm/_npx')
+}
 const kept = map.rules.filter((r) => !skips.has(r.id))
 const keptIds = new Set(kept.map((r) => r.id))
 
@@ -147,7 +152,7 @@ const pkg = {
   },
   dependencies: {
     nuxt: `^${nuxtVersion}`,
-    'quantoxt-agent-presets': 'latest',
+    'quantoxt-agent-presets': '^0.1.1',
     'quantoxt-footer': 'latest',
     vue: `^${vueMajor}`,
     'vue-router': `^${vueRouterMajor}`,
