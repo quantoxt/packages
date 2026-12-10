@@ -1,0 +1,28 @@
+{
+  "name": "@quantoxt/agent-presets",
+  "version": "0.1.0",
+  "description": "Quantoxt Nuxt preset map plus agent commands: map-project, agent-rush, verify, reviewer. No UI, no colors, no layout.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "files": [
+    "preset",
+    "src"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/quantoxt/packages.git",
+    "directory": "packages/agent-presets"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "peerDependencies": {
+    "vue": "^3.4.0"
+  },
+  "scripts": {
+    "check": "node -e \"const m=require('./preset/map.json');if(!Array.isArray(m.rules)||m.rules.length===0)throw new Error('no rules');console.log('ok '+m.rules.length+' rules')\""
+  }
+}

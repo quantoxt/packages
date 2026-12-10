@@ -1,0 +1,14 @@
+{
+  "name": "@quantoxt/packages",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Shared Quantoxt building blocks for client sites.",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "check": "npm run check --workspaces --if-present",
+    "list": "node ./scripts/list.mjs",
+    "publish": "node ./scripts/publish.mjs"
+  }
+}

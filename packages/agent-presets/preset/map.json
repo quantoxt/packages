@@ -1,0 +1,519 @@
+{
+  "preset": "quantoxt-nuxt-project",
+  "nuxtVersion": 4,
+  "appRoot": "app/",
+  "rules": [
+    {
+      "id": "seo",
+      "title": "Good SEO",
+      "packages": [
+        "@nuxtjs/seo",
+        "@nuxtjs/sitemap",
+        "@nuxtjs/robots",
+        "nuxt-og-image"
+      ],
+      "requirements": [
+        "Install and configure the Nuxt SEO module",
+        "Site must be easily searchable",
+        "Must include a sitemap file",
+        "Must include an llms.txt file for LLMs"
+      ],
+      "useSkills": [
+        "seo-audit",
+        "ai-seo"
+      ]
+    },
+    {
+      "id": "components",
+      "title": "Components",
+      "packages": [
+        "shadcn-nuxt"
+      ],
+      "requirements": [
+        "Install and configure shadcn-vue for UI components",
+        "Open dialogs must disable background scroll",
+        "Dashboard sidebar must be fixed and never scroll with the page; only dashboard content scrolls",
+        "shadcn-nuxt UI components live in app/components/ui and are auto-imported by name (for example <Dialog/>)",
+        "Hand-built components live in app/components/custom and take the Custom prefix (for example <CustomDialog/>); never mix the two folders"
+      ],
+      "useSkills": [
+        "ui-ux-pro-max",
+        "vue"
+      ]
+    },
+    {
+      "id": "social-cards",
+      "title": "Social Media Cards",
+      "packages": [
+        "nuxt-og-image",
+        "satori",
+        "@resvg/resvg-js"
+      ],
+      "requirements": [
+        "Use the Nuxt SEO module to auto-generate website cards for each page using satori",
+        "Install the satori renderers alongside (for example @resvg/resvg-js) so OG images render in all environments",
+        "Generate a stable OG image secret with npx nuxt-og-image generate-secret and set NUXT_OG_IMAGE_SECRET in both .env and .env.real; the auto-generated secret changes every build and breaks signed URLs on rolling or multi-instance deploys"
+      ],
+      "useSkills": [
+        "seo-audit"
+      ]
+    },
+    {
+      "id": "styling",
+      "title": "Consistent Styling",
+      "packages": [
+        "@nuxtjs/tailwindcss",
+        "tailwindcss@^4",
+        "@nuxtjs/tailwindcss@^7.0.0-beta.1",
+        "tw-animate-css"
+      ],
+      "requirements": [
+        "Install and configure TailwindCSS across the website",
+        "CSS entry point: app/assets/css/tailwind.css",
+        "Define the palette once as CSS variables or theme tokens and reuse everywhere, no one-off hex codes in components",
+        "Max two font families (one display, one body)",
+        "Spacing and radius must follow a single scale so cards, buttons, and sections feel like one system",
+        "Use the Tailwind v4 stack only: CSS entry uses @import \"tailwindcss\" and @import \"tw-animate-css\"; never use @tailwind base/components/utilities directives and never create a tailwind.config file",
+        "CSS entry path in nuxt.config must be ./app/assets/css/tailwind.css (Nuxt 4 app/ dir); the ~/assets/css/... path points at a folder that does not exist and silently loads nothing",
+        "Theme tokens go in CSS with @theme (colors, fonts, radius); components consume them, no one-off hex codes"
+      ],
+      "useSkills": [
+        "ui-ux-pro-max"
+      ]
+    },
+    {
+      "id": "premium",
+      "title": "Premium Look",
+      "requirements": [
+        "Reuse the same button, card, input, and badge patterns on every page",
+        "One logo version per mode (light and dark)",
+        "Every page ends with a complete footer (logo, links, socials, copyright), never an empty dead end",
+        "No generic gradients, no default shadcn look left unstyled, no mismatched icon sets"
+      ],
+      "useSkills": [
+        "ui-ux-pro-max"
+      ]
+    },
+    {
+      "id": "fonts",
+      "title": "Custom Font Family",
+      "packages": [
+        "@nuxt/fonts"
+      ],
+      "requirements": [
+        "Load fonts via fontsource or @nuxt/fonts only, never system defaults",
+        "One display font plus one body font, matching the two-font cap in styling",
+        "No Inter-only or default sans stacks left untouched"
+      ],
+      "useSkills": [
+        "ui-ux-pro-max"
+      ]
+    },
+    {
+      "id": "smooth-scroll",
+      "title": "Smooth Scroll",
+      "packages": [
+        "lenis"
+      ],
+      "requirements": [
+        "Install and configure Lenis smooth scroll",
+        "Wrap the app once in a single plugin",
+        "Respect prefers-reduced-motion",
+        "Disable it on dashboard-style pages where it fights inner scroll regions"
+      ],
+      "useSkills": [
+        "ui-ux-pro-max"
+      ]
+    },
+    {
+      "id": "env",
+      "title": "Two ENV files",
+      "requirements": [
+        "Create .env for local development values",
+        "Create .env.real for production values",
+        "Both files must be gitignored"
+      ]
+    },
+    {
+      "id": "supabase",
+      "title": "Local Supabase (full-stack projects)",
+      "requirements": [
+        "Run supabase init to create the supabase folder",
+        "Create a migrations/ folder inside supabase/ for all migrations",
+        "Name migrations sequentially: 0001-[name].sql and so on",
+        "Generate database types with supabase gen types typescript and save them to app/types/database.types.ts; regenerate after every migration that changes the schema"
+      ],
+      "useSkills": [
+        "supabase-postgres-best-practices"
+      ]
+    },
+    {
+      "id": "language",
+      "title": "Easy To Understand",
+      "requirements": [
+        "Language and words on the website must be simple and easy for anyone to understand"
+      ],
+      "useSkills": [
+        "copywriting"
+      ]
+    },
+    {
+      "id": "dev-experience",
+      "title": "Good Developer Experience",
+      "requirements": [
+        "Do not make avoidable Nuxt or Supabase mistakes",
+        "Do not auto-import components with wrong names",
+        "Always edit app/app.vue (Nuxt 4 path, not root) so pages render properly"
+      ],
+      "useSkills": [
+        "nuxt"
+      ]
+    },
+    {
+      "id": "honesty",
+      "title": "Honesty",
+      "requirements": [
+        "Use simple language in agentic chat during development",
+        "No complex grammar when explaining a plan or idea"
+      ]
+    },
+    {
+      "id": "speed",
+      "title": "Website Speed / Optimistic UI",
+      "requirements": [
+        "UI must remain snappy",
+        "Always use optimistic UI: client side updates immediately while the pending operation runs in the background",
+        "UI must not wait for a server response to perform a simple operation"
+      ],
+      "useSkills": [
+        "nuxt",
+        "senior-fullstack"
+      ]
+    },
+    {
+      "id": "caching",
+      "title": "Aggressive Caching When Needed",
+      "requirements": [
+        "Use useAsyncData and useFetch with explicit keys",
+        "Cache static content (landing, pricing, blog) aggressively",
+        "Never cache per-user data under a shared key"
+      ],
+      "useSkills": [
+        "nuxt"
+      ]
+    },
+    {
+      "id": "ux",
+      "title": "Good UX",
+      "requirements": [
+        "Use skeletons and spinners where needed",
+        "Skeletons must only affect the item being loaded, not its parent or borders",
+        "Example: loading table data must not stop table borders and headers from rendering"
+      ],
+      "useSkills": [
+        "ui-ux-pro-max"
+      ]
+    },
+    {
+      "id": "responsive",
+      "title": "Responsiveness",
+      "requirements": [
+        "Build mobile-first",
+        "Must be verified at 360px, 768px, and 1280px",
+        "No horizontal overflow at any width",
+        "Tap targets at least 44px"
+      ],
+      "useSkills": [
+        "ui-ux-pro-max"
+      ]
+    },
+    {
+      "id": "color-mode",
+      "title": "Color Mode",
+      "packages": [
+        "@nuxtjs/color-mode"
+      ],
+      "requirements": [
+        "Install and configure @nuxtjs/color-mode with class strategy and a dark default",
+        "All components must look correct in both light and dark mode"
+      ],
+      "useSkills": [
+        "ui-ux-pro-max"
+      ]
+    },
+    {
+      "id": "transitions",
+      "title": "Page and Layout Transitions",
+      "requirements": [
+        "Configure pageTransition and layoutTransition (name with mode out-in) in nuxt.config",
+        "Add matching CSS transition classes so page changes never snap harshly"
+      ],
+      "useSkills": [
+        "ui-ux-pro-max"
+      ]
+    },
+    {
+      "id": "vueuse",
+      "title": "VueUse When Needed",
+      "packages": [
+        "@vueuse/nuxt",
+        "@vueuse/core"
+      ],
+      "requirements": [
+        "Install @vueuse/nuxt and @vueuse/core",
+        "Only use it when it replaces hand-rolled logic (useClipboard, useMediaQuery, useDebounceFn, useLocalStorage, etc)",
+        "Do not import it and then rewrite what it already does"
+      ],
+      "useSkills": [
+        "vue"
+      ]
+    },
+    {
+      "id": "scripts",
+      "title": "Gates Before Done",
+      "requirements": [
+        "package.json must include typecheck (vue-tsc --noEmit), lint and lint:fix scripts; lint runs with zero warnings tolerated",
+        "Run gates in order and stop at the first failure: lint, then typecheck, then build; fix the failure and run all three again",
+        "Never run bare oxlint --fix: it also touches warning-level rules and can strip load-bearing assertions; fix by hand",
+        "When the linter and tsc disagree, tsc wins: restore the assertion or narrow explicitly",
+        "Do not say done until all three pass"
+      ],
+      "useSkills": [
+        "nuxt"
+      ]
+    },
+    {
+      "id": "supabase-auth",
+      "title": "Supabase Auth Redirect Off",
+      "packages": [
+        "@nuxtjs/supabase"
+      ],
+      "requirements": [
+        "Disable Supabase built-in auth redirect (redirect: false)",
+        "Handle redirects with named middleware (auth, guest) on specific pages",
+        "Never let the default redirect fight custom auth pages"
+      ],
+      "useSkills": [
+        "nuxt",
+        "supabase-postgres-best-practices"
+      ]
+    },
+    {
+      "id": "rls",
+      "title": "RLS On Every Table",
+      "requirements": [
+        "Enable Row Level Security on all tables including join tables",
+        "Never expose the service_role key on the client",
+        "Never fix a permission error by bypassing RLS; write a correct policy instead",
+        "Test each policy as both owner and non-owner before calling it done"
+      ],
+      "useSkills": [
+        "supabase-postgres-best-practices"
+      ]
+    },
+    {
+      "id": "migrations",
+      "title": "One Migration Per Change",
+      "requirements": [
+        "Every schema change is a new sequential migration file on top, never an edit to an applied one",
+        "Never run db reset on a project with real data",
+        "Each migration must run cleanly forward on a fresh local database"
+      ],
+      "useSkills": [
+        "supabase-postgres-best-practices"
+      ]
+    },
+    {
+      "id": "identifiers",
+      "title": "Lowercase Identifiers Only",
+      "requirements": [
+        "Use lowercase snake_case for all tables, columns, and functions",
+        "Never use quoted camelCase identifiers; PostgREST and Supabase punish mixed case"
+      ],
+      "useSkills": [
+        "supabase-postgres-best-practices"
+      ]
+    },
+    {
+      "id": "foreign-keys",
+      "title": "Foreign Keys With Explicit Actions",
+      "requirements": [
+        "Every foreign key must state its delete behavior explicitly (on delete cascade or restrict)",
+        "Never rely on the default; pick the behavior deliberately per relation"
+      ],
+      "useSkills": [
+        "supabase-postgres-best-practices"
+      ]
+    },
+    {
+      "id": "indexes",
+      "title": "Indexes On FKs and Filter Columns",
+      "requirements": [
+        "Index every foreign key column",
+        "Index every column used in RLS policies or common where clauses (for example auth.uid() comparisons)",
+        "Unindexed FKs and RLS filters are the classic Supabase slowdown"
+      ],
+      "useSkills": [
+        "supabase-postgres-best-practices"
+      ]
+    },
+    {
+      "id": "constraints",
+      "title": "Constraints Over UI Validation",
+      "requirements": [
+        "Enforce uniqueness, allowed values, and ranges in Postgres (unique, check, not null), not only in the UI",
+        "Optimistic UI can lie; constraints cannot"
+      ],
+      "useSkills": [
+        "supabase-postgres-best-practices"
+      ]
+    },
+    {
+      "id": "seeds",
+      "title": "Seed Data As Migrations",
+      "requirements": [
+        "Test users and lookup rows live in seed migrations, not in app code that runs on boot",
+        "Seeds must be idempotent (safe to re-run without duplicates)"
+      ],
+      "useSkills": [
+        "supabase-postgres-best-practices"
+      ]
+    },
+    {
+      "id": "learn",
+      "title": "Learn And Record",
+      "requirements": [
+        "Whenever you learn something new about this project or find a fix or tweak that works, append it to the project AGENTS.md immediately",
+        "Never repeat a mistake the AGENTS.md already documents",
+        "Keep entries short: the mistake, the fix, one line of context"
+      ]
+    },
+    {
+      "id": "supabase-started",
+      "title": "Supabase Instance Running",
+      "useSkills": [
+        "supabase-postgres-best-practices"
+      ],
+      "requirements": [
+        "In projects that need Supabase, a local instance must actually be started via supabase start",
+        "Copy the API URL, anon key, and service_role key from supabase status into .env (local values) and .env.real (production values)",
+        "Never ship or test auth and database features against empty or placeholder keys"
+      ]
+    },
+    {
+      "id": "contrast",
+      "title": "Dark Mode Contrast",
+      "useSkills": [
+        "ui-ux-pro-max"
+      ],
+      "requirements": [
+        "Text must contrast with its background in both modes: no dark text or dark elements on dark backgrounds, no light text on light backgrounds",
+        "Verify every text, border, icon, and badge color in light mode and dark mode before calling it done",
+        "Body text must meet 4.5:1 contrast against its background"
+      ]
+    },
+    {
+      "id": "motion",
+      "title": "Subtle Motion Everywhere",
+      "useSkills": [
+        "ui-ux-pro-max"
+      ],
+      "requirements": [
+        "Use subtle animations on basically everything: hover states, focus states, scroll reveals, page and layout transitions",
+        "Keep motion fast and restrained (roughly 150 to 300ms for micro-interactions); never bouncy or distracting",
+        "Respect prefers-reduced-motion and disable non-essential animation when set",
+        "No AI slop shadows: no heavy blurred purple or blue glows, no giant soft shadows on every card; use flat borders or small tight shadows instead"
+      ]
+    },
+    {
+      "id": "scrollbar",
+      "title": "Themed Scrollbar",
+      "useSkills": [
+        "ui-ux-pro-max"
+      ],
+      "requirements": [
+        "Always style the scrollbar to match the project, like nn-final: thin width (around 8px), thumb and track colors from theme tokens, hover state on the thumb",
+        "Style text selection (::selection) with the primary color as well",
+        "Never leave the default browser scrollbar untouched"
+      ]
+    },
+    {
+      "id": "cloudflare-autodeploy",
+      "title": "Cloudflare Workers Auto-Deploy",
+      "requirements": [
+        "Prod deploys = Cloudflare Workers Builds on push to main; build command NITRO_PRESET=cloudflare-module npm run build, deploy command npx wrangler deploy; plain npm run build emits a Node server and the deploy step fails",
+        "Commit wrangler.toml as deploy source of truth: name, main ./.output/server/index.mjs, compatibility_date >= 2025-04-01 with nodejs_compat, routes, [assets] directory ./.output/public with binding ASSETS, [vars] for non-secret runtime values only; set nitro.cloudflare.deployConfig false so the hand-written file is used",
+        "Two env worlds: Build variables (Settings -> Builds) hold PUBLIC values only (SUPABASE_URL, SUPABASE_KEY publishable sb_publishable, NUXT_PUBLIC_SITE_URL live domain, CDN URL); Runtime variables/secrets (Settings -> Variables & Secrets, wrangler secret put, or bulk script from .env.real via stdin, never pasted) hold service keys, payment keys, signing secrets with NUXT_ names for runtimeConfig; wrangler secret put redeploys immediately",
+        "Build env is baked in: local .env points at localhost, so manual builds must override with prod env; Workers Builds has no .env so it is safe; grep .output for a secret tail if unsure secrets leaked into the bundle",
+        "Cloudflare uses npm 10.9.2: regenerate lockfile with npx npm@10.9.2 install --package-lock-only when ci complains and verify with npx npm@10.9.2 ci --dry-run --ignore-scripts",
+        "Keep a prebuild env check that fails fast on missing SUPABASE_URL/key; connect repo branch main in Settings -> Builds; watch first push green with a new version ID",
+        "Every push to main ships: apply migrations before pushing code that needs them (revoke-style migrations: push code first, migrate after); verify with clean-room build using only public build vars, wrangler deployments list, HTTP check, smoke test (public 200, auth APIs 401 signed out); rollback with npx wrangler rollback <version-id>"
+      ],
+      "useSkills": [
+        "wrangler"
+      ]
+    },
+    {
+      "id": "working-protocol",
+      "title": "Working Protocol (every task)",
+      "requirements": [
+        "Write a short numbered plan first and update it as you go; read entry points and existing patterns before editing, then copy them",
+        "Schema first: new migration on top (never edit applied ones, never reset a DB with real data), apply local, lint it, query it, then write code",
+        "Build in small slices: server route, direct check (curl, psql, or the page), then UI",
+        "After each step, name the output that proves it works and go get it: a DB row, an HTTP status, a number on screen that matches a hand calc",
+        "Test the no paths on purpose: wrong user, wrong owner, bad input, double submit, limit hit",
+        "When two layers disagree (UI says 0, DB says 1), bisect from low to high: DB, then API, then UI",
+        "Dry run anything irreversible, show the output, ask first: prod migrations, pushes to main, deletes, money or mail",
+        "Clean up test rows you made and list what is left; report what changed, evidence per check, what you did not test, and mistakes you fixed"
+      ]
+    },
+    {
+      "id": "proof",
+      "title": "Task To Browser Proof",
+      "requirements": [
+        "Every task ends with proof in a real browser against the local app: gates first, then a real browser flow tied to the task steps",
+        "Local only with test accounts: never prod urls, never prod keys, never real payments, never real mail",
+        "One screenshot per step plus a final shot; capture console errors and bad requests for the whole run",
+        "Each visible-text check must match on screen within 10s; a miss is a FAIL for that step",
+        "PASS needs all of: every gate ok, every step ok, zero console errors, zero bad requests; else FAIL",
+        "Write one proof folder per run with a JSON report, an HTML report, and the shots; the report states PASS or FAIL per step with counts"
+      ]
+    },
+    {
+      "id": "task-briefs",
+      "title": "Task Briefs With Done-When Lines",
+      "requirements": [
+        "Every task brief has: Goal in one sentence, Done-when lines as observable checks, Constraints, Test-with accounts and env, Report format",
+        "Done-when lines must turn straight into checks (for example: reader with no invite gets 403 on join)",
+        "One feature per task; if a task needs more than 8 browser steps, split it",
+        "The final report must show what changed, evidence per done-when line, what was not tested, and mistakes made and fixed"
+      ]
+    },
+    {
+      "id": "local-runnable",
+      "title": "Local Must Run End To End",
+      "requirements": [
+        "Local runs the full flow with no favors: seeded accounts for every role, sandbox keys for payments, mocked email in dev",
+        "The exact dev server start command lives in the project AGENTS.md, including ports and which env file it needs",
+        "If the agent cannot run it locally, it must say so and stop guessing"
+      ],
+      "useSkills": [
+        "nuxt"
+      ]
+    },
+    {
+      "id": "review-diff",
+      "title": "Review The Diff Before Commit",
+      "requirements": [
+        "Before commit, review the full diff for real bugs only, no style nitpicks",
+        "Money: ledger math, rounding, idempotency under retries (unique keys so reruns do not double count)",
+        "Auth: missing ownership or role checks, service-role routes leaking fields they should not return",
+        "Data: wrong filters (for example matching null with equals instead of is), invalid joins, missing grants on new functions",
+        "Unhandled no paths: every new route must answer what happens for the wrong user, bad input, and repeat calls"
+      ],
+      "useSkills": [
+        "supabase-postgres-best-practices"
+      ]
+    }
+  ]
+}
