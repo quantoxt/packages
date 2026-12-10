@@ -543,6 +543,7 @@ npm run lint (zero warnings), npm run typecheck, npm run build. Then a real brow
 
 ## Before launch
 - Set site.url in nuxt.config.ts (currently the https://example.com placeholder).
+- Replace the placeholder SUPABASE_KEY with the real anon key from supabase status (pages render without it, the database stays untouched until then).
 - Replace every TODO(launch) SEO string: page titles, descriptions, OG card props, the EXAMPLE.COM line in app/components/OgImage/Default.satori.vue, and server/routes/llms.txt.get.ts.
 - If you add dynamic routes (detail pages), register them as sitemap sources; robots.txt is served by default and points at /sitemap.xml.
 - Run map-project with the agent to finish per-module setup (shadcn init, supabase init, module options).
@@ -639,25 +640,29 @@ npm run lint (zero warnings), npm run typecheck, npm run build. Then a real brow
   // Env files: written here, after install, so postinstall prepare never sees
   // the localhost site url. Not templated: the template .gitignore ignores
   // them on purpose, which would block committing this package.
+  // The anon key is a placeholder (non-empty so the Supabase client builds and
+  // pages render). Nothing reads or writes until map-project replaces it with
+  // the real key from `supabase status`.
   writeFileSync(join(dir, '.env'), `# Local dev values. Never commit secrets here, this file stays out of git.
 NUXT_PUBLIC_SITE_URL=http://localhost:3000
 
 # Local Supabase (after \`supabase start\`). Confirm ports from its output.
-# Fill SUPABASE_KEY from \`supabase status\`; empty until then (module warns, by design).
 SUPABASE_URL=http://127.0.0.1:55321
-SUPABASE_KEY=
+SUPABASE_KEY=replace-with-anon-key-from-supabase-status
 SUPABASE_SERVICE_KEY=
 `)
   writeFileSync(join(dir, '.env.real'), `# Production values. Sourced at build and deploy time. Never commit.
 NUXT_PUBLIC_SITE_URL=https://example.com
 SUPABASE_URL=
-SUPABASE_KEY=
+SUPABASE_KEY=replace-with-anon-key-from-supabase-status
 SUPABASE_SERVICE_KEY=
 `)
   writeFileSync(join(dir, '.env.example'), `# Copy to .env (local) and .env.real (production), then fill in real values.
+# SUPABASE_KEY starts as a placeholder so pages render; replace it with the
+# real anon key from \`supabase status\` before anything touches the database.
 NUXT_PUBLIC_SITE_URL=http://localhost:3000
 SUPABASE_URL=http://127.0.0.1:55321
-SUPABASE_KEY=
+SUPABASE_KEY=replace-with-anon-key-from-supabase-status
 SUPABASE_SERVICE_KEY=
 `)
   ui.item('env files', `.env ${g.dot} .env.real ${g.dot} .env.example`)

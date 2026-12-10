@@ -10,7 +10,8 @@ How fixes and features ship here.
 
 ## Inbox
 
-(nothing pending)
+- NEXT BATCH, no. 3: 0.4.0 UI contrast on light terminals. Settled values, module/extra lists, and scaffolding lines wash out, not just the picker (second screenshot: plan/scaffold blocks unreadable on cream). Root guess: palette tuned for dark backgrounds only. Reported 2026-12-10, user still testing, not yet shaped.
+  (nothing else pending)
 
 ## Proposed
 
@@ -22,6 +23,7 @@ How fixes and features ship here.
 
 ## Shipped
 
+- create-quantoxt 0.4.1: no more fresh-scaffold 500. The module builds its client on every request, so empty keys 500 every SSR page; the scaffold now ships a clearly-fake placeholder anon key, pages render, DB stays untouched until map-project swaps the real key in. Proven: dev `/` 200 (was 500), `/login` 404 (was forced funnel). Lesson: the AGENTS.md stamp is code (template literal), stamp edits get `node --check` first.
 - create-quantoxt 0.4.0: terminal UI pass. New dependency-free `ui.mjs` (brand palette from the OG card, glyph rail, spinner, plan/ready/failure blocks) with `NO_COLOR`, non-TTY, `CI` and non-UTF-8 fallbacks. Checks moved above the profile question. npm runs `--no-audit --no-fund` with its output captured instead of inherited, captioned by a live count of packages linked; the duplicate `nuxt prepare` is gone (postinstall already ran it). Version lookups run in parallel with short fetch retries. Plan card before the install, ready card with the TODO(launch) count read from the files written, and failure blocks that keep the files, show the useful npm lines and write `.quantoxt-create.log`. Review fixes: env files stay after install (keeps 0.3.4 quiet-prepare), `.quantoxt-create.log` gitignored, picker yields to plain mode, last em dashes out.
 - create-quantoxt 0.3.5: no forced login (`supabase.redirect: false` on auth-bearing profiles); SEO wiring (profile-aware `sitemap.exclude`, generic `OgImage/Default.satori.vue` + `defineOgImage`/`useSeoMeta` in template pages, `llms.txt` stub, launch TODOs in stamp).
 - create-quantoxt 0.3.4: prepare runs quiet (ui dir, tailwind entry, db-types placeholder pre-created; `.env*` after prepare); env keys renamed to `SUPABASE_KEY`; picker cleanup pauses stdin so the shell returns. Lesson: no `.gitkeep` under `app/components`, Nuxt scans it as a component (ENOTDIR).
