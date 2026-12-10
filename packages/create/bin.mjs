@@ -261,6 +261,10 @@ writeFileSync(join(dir, 'package.json'), JSON.stringify(pkg, null, 2) + '\n')
 const installed = new Set(Object.keys(pkg.dependencies))
 const modules = MODULE_LIST.filter(([pkgName]) => installed.has(pkgName)).map(([, mod]) => mod)
 const styling = keptIds.has('styling')
+// Auth-bearing profiles must not force a global login redirect and must keep
+// private routes out of the sitemap (robots.txt is served by module default).
+const supabaseAuth = keptIds.has('supabase-auth')
+const sitemapExcludes = ['/dashboard/**', '/admin/**', '/auth/**', '/login', '/signup', '/forgot-password', '/reset-password', '/verify-email']
 let config = `// https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   compatibilityDate: '${compatDate}',
@@ -273,6 +277,14 @@ export default defineNuxtConfig({
   modules: [
 ${modules.map((m) => `    '${m}',`).join('\n')}
   ]`
+if (supabaseAuth) config += `,
+  supabase: {
+    // No forced login: protect pages with named auth/guest middleware instead.
+    redirect: false,
+  },
+  sitemap: {
+    exclude: [${sitemapExcludes.map((r) => `'${r}'`).join(', ')}],
+  }`
 if (styling) config += `,
   css: ['~/assets/css/tailwind.css'],`
 config += `
@@ -376,6 +388,8 @@ npm run lint (zero warnings), npm run typecheck, npm run build. Then a real brow
 
 ## Before launch
 - Set site.url in nuxt.config.ts (currently the https://example.com placeholder).
+- Replace every TODO(launch) SEO string: page titles, descriptions, OG card props, the EXAMPLE.COM line in app/components/OgImage/Default.satori.vue, and server/routes/llms.txt.get.ts.
+- If you add dynamic routes (detail pages), register them as sitemap sources; robots.txt is served by default and points at /sitemap.xml.
 - Run map-project with the agent to finish per-module setup (shadcn init, supabase init, module options).
 
 ## Skills
