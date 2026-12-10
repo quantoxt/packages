@@ -20,17 +20,19 @@ function sh(cmd, cwd) {
 }
 
 function usage() {
-  console.log('Usage: npm create quantoxt@latest <app-name>')
-  console.log('Creates <app-name>/ with latest Nuxt 4, map.json, _internal/ and agent presets.')
+  console.log('Usage: npm create quantoxt@latest [app-name]')
+  console.log('With a name: creates app-name/ with latest Nuxt 4, map.json, _internal/ and agent presets.')
+  console.log('Without a name: scaffolds into the current folder (it must be empty).')
 }
 
-const target = process.argv[2]
-if (!target || target === '--help' || target === '-h') {
+const arg = process.argv[2]
+if (arg === '--help' || arg === '-h') {
   usage()
-  process.exit(target ? 0 : 1)
+  process.exit(0)
 }
 
-const dir = resolve(process.cwd(), target)
+const dir = arg ? resolve(process.cwd(), arg) : process.cwd()
+const appName = arg || dir.split('/').filter(Boolean).pop()
 if (existsSync(dir) && readdirSync(dir).length > 0) {
   console.error(`Refusing: ${dir} exists and is not empty.`)
   process.exit(1)
@@ -49,7 +51,7 @@ for (const entry of readdirSync(templateDir)) {
 }
 const pkgPath = join(dir, 'package.json')
 const pkgText = readFileSync(pkgPath, 'utf8')
-  .replaceAll('__APP_NAME__', target)
+  .replaceAll('__APP_NAME__', appName)
   .replaceAll('__NUXT_RANGE__', `^${nuxtVersion}`)
   .replaceAll('__VUE_RANGE__', `^${vueMajor}`)
 writeFileSync(pkgPath, pkgText)
@@ -77,5 +79,5 @@ for (const f of readdirSync(join(presetPkg, 'preset', 'agents'))) {
 }
 
 console.log('')
-console.log(`Done. ${target}/ has Nuxt ${nuxtVersion}, map.json, _internal/ and agent presets.`)
-console.log(`Next: cd ${target} && npm run dev`)
+console.log(`Done. ${arg ? `${arg}/ has` : 'This folder now has'} Nuxt ${nuxtVersion}, map.json, _internal/ and agent presets.`)
+console.log(arg ? `Next: cd ${arg} && npm run dev` : 'Next: npm run dev')

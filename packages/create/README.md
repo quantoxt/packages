@@ -3,7 +3,8 @@
 Scaffold a Quantoxt Nuxt project in one command:
 
 ```bash
-npm create quantoxt@latest my-app
+npm create quantoxt@latest my-app   # new folder
+npm create quantoxt@latest          # current folder, must be empty
 ```
 
 What you get in `my-app/`:
