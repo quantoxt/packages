@@ -12,12 +12,21 @@ List what is inside:
 npm run list
 ```
 
-Install only what you need. Each line installs one subfolder, not the whole repo:
+Or from GitHub Packages, one at a time:
 
 ```bash
-npm i github:quantoxt/packages#main:packages/footer
-npm i github:quantoxt/packages#main:packages/agent-presets
+npm i @quantoxt/footer
+npm i @quantoxt/agent-presets
 ```
+
+GitHub Packages needs auth even for public packages. In each client project add `.npmrc`:
+
+```
+@quantoxt:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
+```
+
+Local: `export NODE_AUTH_TOKEN=<token with read:packages>`. CI: `NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}`.
 
 Or local during dev:
 
