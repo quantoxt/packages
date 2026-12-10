@@ -127,6 +127,7 @@ async function askProfile(cli) {
       settled = true
       input.removeListener('keypress', onKey)
       if (input.isTTY) input.setRawMode(false)
+      input.pause()
       output.write('\x1B[?25h')
     }
     const cancel = () => {
@@ -255,32 +256,6 @@ for (const spec of seen.values()) {
 }
 writeFileSync(join(dir, 'package.json'), JSON.stringify(pkg, null, 2) + '\n')
 
-// Env files: written here, not templated, so the template .gitignore
-// (which ignores them on purpose) does not block committing this package.
-const envLocal = `# Local dev values. Never commit secrets here, this file stays out of git.
-NUXT_PUBLIC_SITE_URL=http://localhost:3000
-
-# Local Supabase (after \`supabase start\`). Confirm ports from its output.
-SUPABASE_URL=http://127.0.0.1:55321
-SUPABASE_ANON_KEY=
-SUPABASE_SERVICE_KEY=
-`
-const envReal = `# Production values. Sourced at build and deploy time. Never commit.
-NUXT_PUBLIC_SITE_URL=https://example.com
-SUPABASE_URL=
-SUPABASE_ANON_KEY=
-SUPABASE_SERVICE_KEY=
-`
-const envExample = `# Copy to .env (local) and .env.real (production), then fill in real values.
-NUXT_PUBLIC_SITE_URL=http://localhost:3000
-SUPABASE_URL=http://127.0.0.1:55321
-SUPABASE_ANON_KEY=
-SUPABASE_SERVICE_KEY=
-`
-writeFileSync(join(dir, '.env'), envLocal)
-writeFileSync(join(dir, '.env.real'), envReal)
-writeFileSync(join(dir, '.env.example'), envExample)
-
 // nuxt.config: site placeholder, modules for this profile, tailwind entry.
 // Written BEFORE install so postinstall prepare sees the real config.
 const installed = new Set(Object.keys(pkg.dependencies))
@@ -305,13 +280,11 @@ config += `
 `
 writeFileSync(join(dir, 'nuxt.config.ts'), config)
 
-sh('npm install --prefer-online', dir)
-// Explicit prepare as well: belt and braces for module type generation.
-sh('npx nuxt prepare', dir)
-
-// Folders the kept rules need.
+// Paths prepare needs: ui dir, tailwind entry, supabase dirs + types placeholder.
+// All BEFORE install so postinstall prepare resolves everything quietly.
 const baseDirs = [
   'app/components',
+  'app/components/ui',
   'app/pages',
   'app/layouts',
   'app/composables',
@@ -322,6 +295,9 @@ const baseDirs = [
   'public',
 ]
 for (const d of baseDirs) mkdirSync(join(dir, d), { recursive: true })
+// NOTE: no .gitkeep under app/components — Nuxt scans that tree as components
+// and chokes on it (ENOTDIR). Empty dirs exist on disk at scaffold time, which
+// is all prepare needs.
 if (styling && !existsSync(join(dir, 'app/assets/css/tailwind.css'))) {
   writeFileSync(join(dir, 'app/assets/css/tailwind.css'), '@import "tailwindcss";\n')
 }
@@ -329,7 +305,47 @@ if (keptIds.has('supabase')) {
   mkdirSync(join(dir, 'server', 'api'), { recursive: true })
   mkdirSync(join(dir, 'server', 'utils'), { recursive: true })
   mkdirSync(join(dir, 'supabase', 'migrations'), { recursive: true })
+  writeFileSync(join(dir, 'supabase/migrations/.gitkeep'), '')
+  mkdirSync(join(dir, 'app/types'), { recursive: true })
+  if (!existsSync(join(dir, 'app/types/database.types.ts'))) {
+    writeFileSync(
+      join(dir, 'app/types/database.types.ts'),
+      '// Placeholder until `supabase start` runs. Regenerate after every schema change:\n//   supabase gen types typescript --local > app/types/database.types.ts\n// (map-project does this for you.)\nexport type Database = unknown\n',
+    )
+  }
 }
+
+sh('npm install --prefer-online', dir)
+// Explicit prepare as well: belt and braces for module type generation.
+sh('npx nuxt prepare', dir)
+
+// Env files: written AFTER prepare, not templated, so the template .gitignore
+// (which ignores them on purpose) does not block committing this package,
+// and postinstall prepare never picks up the localhost site url.
+const envLocal = `# Local dev values. Never commit secrets here, this file stays out of git.
+NUXT_PUBLIC_SITE_URL=http://localhost:3000
+
+# Local Supabase (after \`supabase start\`). Confirm ports from its output.
+# Fill SUPABASE_KEY from \`supabase status\`; empty until then (module warns, by design).
+SUPABASE_URL=http://127.0.0.1:55321
+SUPABASE_KEY=
+SUPABASE_SERVICE_KEY=
+`
+const envReal = `# Production values. Sourced at build and deploy time. Never commit.
+NUXT_PUBLIC_SITE_URL=https://example.com
+SUPABASE_URL=
+SUPABASE_KEY=
+SUPABASE_SERVICE_KEY=
+`
+const envExample = `# Copy to .env (local) and .env.real (production), then fill in real values.
+NUXT_PUBLIC_SITE_URL=http://localhost:3000
+SUPABASE_URL=http://127.0.0.1:55321
+SUPABASE_KEY=
+SUPABASE_SERVICE_KEY=
+`
+writeFileSync(join(dir, '.env'), envLocal)
+writeFileSync(join(dir, '.env.real'), envReal)
+writeFileSync(join(dir, '.env.example'), envExample)
 
 // Agent files: setup phase needs map + verify only.
 mkdirSync(join(dir, '.agent', 'commands'), { recursive: true })

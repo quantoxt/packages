@@ -1,6 +1,6 @@
 {
   "name": "create-quantoxt",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "description": "Scaffold a Quantoxt Nuxt project: latest Nuxt 4, map.json, _internal/, agent presets (beta).",
   "type": "module",
   "bin": {
