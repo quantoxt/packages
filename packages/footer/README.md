@@ -1,4 +1,4 @@
-# @quantoxtinc/footer
+# quantoxt-footer
 
 Standard footer credit. Keeps all client sites on the same SEO-safe defaults.
 
@@ -6,7 +6,7 @@ Standard footer credit. Keeps all client sites on the same SEO-safe defaults.
 
 ```vue
 <script setup lang="ts">
-import { QuantoxtCredit } from '@quantoxtinc/footer'
+import { QuantoxtCredit } from 'quantoxt-footer'
 </script>
 
 <template>

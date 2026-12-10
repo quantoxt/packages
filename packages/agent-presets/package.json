@@ -1,5 +1,5 @@
 {
-  "name": "@quantoxtinc/agent-presets",
+  "name": "quantoxt-agent-presets",
   "version": "0.1.0",
   "description": "Quantoxt Nuxt preset map plus agent commands: map-project, agent-rush, verify, reviewer. No UI, no colors, no layout.",
   "type": "module",

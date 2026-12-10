@@ -15,8 +15,8 @@ npm run list
 Install only what you need:
 
 ```bash
-npm i @quantoxtinc/footer
-npm i @quantoxtinc/agent-presets
+npm i quantoxt-footer
+npm i quantoxt-agent-presets
 ```
 
 No token, no extra config. Public npm.
