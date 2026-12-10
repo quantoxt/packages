@@ -12,21 +12,14 @@ List what is inside:
 npm run list
 ```
 
-Or from GitHub Packages, one at a time:
+Install only what you need:
 
 ```bash
-npm i @quantoxt/footer
-npm i @quantoxt/agent-presets
+npm i @quantoxtinc/footer
+npm i @quantoxtinc/agent-presets
 ```
 
-GitHub Packages needs auth even for public packages. In each client project add `.npmrc`:
-
-```
-@quantoxt:registry=https://npm.pkg.github.com
-//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
-```
-
-Local: `export NODE_AUTH_TOKEN=<token with read:packages>`. CI: `NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}`.
+No token, no extra config. Public npm.
 
 Or local during dev:
 

@@ -1,4 +1,4 @@
-# @quantoxt/agent-presets
+# @quantoxtinc/agent-presets
 
 Nuxt preset map plus the agent commands that run it. No UI, no colors, no layout, so nothing to theme.
 
@@ -13,7 +13,7 @@ Nuxt preset map plus the agent commands that run it. No UI, no colors, no layout
 ## Use
 
 ```ts
-import { getRule, listRuleIds, profiles, ruleCount } from '@quantoxt/agent-presets'
+import { getRule, listRuleIds, profiles, ruleCount } from '@quantoxtinc/agent-presets'
 
 console.log(ruleCount)
 console.log(listRuleIds())

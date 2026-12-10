@@ -1,5 +1,5 @@
 {
-  "name": "@quantoxt/footer",
+  "name": "@quantoxtinc/footer",
   "version": "0.1.0",
   "description": "Standard Website by Quantoxt Inc footer credit.",
   "type": "module",
@@ -16,7 +16,8 @@
     "directory": "packages/footer"
   },
   "publishConfig": {
-    "registry": "https://npm.pkg.github.com"
+    "registry": "https://registry.npmjs.org",
+    "access": "public"
   },
   "peerDependencies": {
     "vue": "^3.4.0"
