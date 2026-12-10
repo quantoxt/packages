@@ -29,3 +29,7 @@ Finish with the agent (`map-project`): shadcn init, `supabase init`, module opti
 
 Beta: template and flags may change. Pin a version once you rely on it:
 `npm create quantoxt@0.3.0 my-app`.
+
+## Planned
+
+- Profile picker as an arrow-key list instead of typed input.
