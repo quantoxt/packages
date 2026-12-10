@@ -60,4 +60,4 @@ falls back to ASCII when the locale is not UTF-8.
 Flags: `--profile=<name>`, `--help`, `--version`.
 
 Beta: template and flags may change. Pin a version once you rely on it:
-`npm create quantoxt@0.4.1 my-app`.
+`npm create quantoxt@0.4.2 my-app`.
