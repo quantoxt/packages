@@ -1,6 +1,6 @@
 {
   "name": "quantoxt-agent-presets",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Quantoxt Nuxt preset map plus agent commands: map-project, agent-rush, verify, reviewer. No UI, no colors, no layout.",
   "type": "module",
   "main": "./src/index.ts",

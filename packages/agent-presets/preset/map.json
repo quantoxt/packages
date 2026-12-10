@@ -515,5 +515,56 @@
         "supabase-postgres-best-practices"
       ]
     }
-  ]
+  ],
+  "profiles": {
+    "full-stack": {
+      "skips": []
+    },
+    "frontend-only": {
+      "skips": [
+        "supabase",
+        "supabase-auth",
+        "rls",
+        "migrations",
+        "identifiers",
+        "foreign-keys",
+        "indexes",
+        "constraints",
+        "seeds",
+        "supabase-started"
+      ]
+    },
+    "landing": {
+      "skips": [
+        "supabase",
+        "supabase-auth",
+        "rls",
+        "migrations",
+        "identifiers",
+        "foreign-keys",
+        "indexes",
+        "constraints",
+        "seeds",
+        "supabase-started",
+        "color-mode",
+        "vueuse"
+      ]
+    },
+    "backend-worker": {
+      "skips": [
+        "components",
+        "social-cards",
+        "styling",
+        "premium",
+        "fonts",
+        "smooth-scroll",
+        "responsive",
+        "color-mode",
+        "transitions",
+        "contrast",
+        "motion",
+        "scrollbar"
+      ]
+    }
+  }
 }

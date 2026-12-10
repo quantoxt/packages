@@ -8,11 +8,14 @@ export interface PresetRule {
   useSkills?: string[]
 }
 
+export type ProfileName = 'full-stack' | 'frontend-only' | 'landing' | 'backend-worker'
+
 interface PresetFile {
   preset: string
   nuxtVersion: number
   appRoot: string
   rules: PresetRule[]
+  profiles: Record<ProfileName, { skips: string[] }>
 }
 
 const preset = (mapJson as PresetFile).preset
@@ -32,18 +35,11 @@ export function getRule(id: string): PresetRule | undefined {
   return rules.find(r => r.id === id)
 }
 
-// Profile pre-scopes from map-project: intent decides SKIP defaults.
+// Profile pre-scopes from map.json: intent decides SKIP defaults.
 // Edge rules stay open for judgment. Never install a package for a skipped rule.
-export const profiles = {
-  'full-stack': { skips: [] as string[] },
-  'frontend-only': { skips: ['supabase', 'supabase-auth', 'rls', 'migrations', 'identifiers', 'foreign-keys', 'indexes', 'constraints', 'seeds', 'supabase-started'] as string[] },
-  'landing': { skips: ['supabase', 'supabase-auth', 'rls', 'migrations', 'identifiers', 'foreign-keys', 'indexes', 'constraints', 'seeds', 'supabase-started', 'color-mode', 'vueuse'] as string[] },
-  'backend-worker': { skips: ['components', 'social-cards', 'styling', 'premium', 'fonts', 'smooth-scroll', 'responsive', 'color-mode', 'transitions', 'contrast', 'motion', 'scrollbar'] as string[] },
-} as const
+export const profiles: Record<ProfileName, { skips: string[] }> = (mapJson as PresetFile).profiles
 
-export type ProfileName = keyof typeof profiles
-
-// SEO defaults are locked, same policy as @quantoxt/footer.
+// SEO defaults are locked, same policy as quantoxt-footer.
 // Sitemap plus llms.txt stay on. No nofollow, no keyword anchors.
 export const seoDefaults = {
   sitemap: true,

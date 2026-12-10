@@ -10,6 +10,7 @@ Scaffolded with `create-quantoxt`. Nuxt 4, `app/` srcDir.
 
 ## Wiring
 
-- `map.json` — Nuxt project preset, 39 scoped rules for agents.
+- `map.json` — Nuxt project preset, scoped rules for this profile.
 - `_internal/` — private notes. Secrets stay out of git.
-- `.opencode/commands` + `.opencode/agents` — agent presets (beta).
+- `.agent/commands` — `map-project.md` (scope the work), `verify.md` (gates before done).
+- `nuxt.config.ts` — modules for this profile are already registered. Run `map-project` with the agent to finish per-module setup (shadcn init, supabase init, module options).
