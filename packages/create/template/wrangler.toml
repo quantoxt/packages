@@ -1,0 +1,8 @@
+name = "__APP_NAME__"
+main = ".output/server/index.mjs"
+compatibility_date = "__COMPAT_DATE__"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = ".output/public"
+binding = "ASSETS"

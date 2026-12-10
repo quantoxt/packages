@@ -4,6 +4,10 @@
 .data
 node_modules
 
-# Secrets: keep test accounts and keys here, never commit them.
+# Local secrets (created by scaffold, never committed)
+.env
+.env.real
+
+# Private notes with credentials (created by hand, never committed)
 _internal/accts.md
 _internal/*.local.md
