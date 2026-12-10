@@ -28,8 +28,6 @@ What you get:
 Finish with the agent (`map-project`): shadcn init, `supabase init`, module options, real domain.
 
 Beta: template and flags may change. Pin a version once you rely on it:
-`npm create quantoxt@0.3.2 my-app`.
+`npm create quantoxt@0.3.3 my-app`.
 
-## Planned
-
-- Profile picker as an arrow-key list instead of typed input.
+Without `--profile` it shows an arrow-key list (up/down, Enter to confirm, Esc cancels).

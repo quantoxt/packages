@@ -13,12 +13,18 @@ import {
 import { join, dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createRequire } from 'node:module'
-import { createInterface } from 'node:readline'
+import { createInterface, emitKeypressEvents } from 'node:readline'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const require = createRequire(import.meta.url)
 
 const PROFILES = ['full-stack', 'frontend-only', 'landing', 'backend-worker']
+const PROFILE_HINTS = {
+  'full-stack': 'Nuxt + Supabase + SEO',
+  'frontend-only': 'Nuxt UI, no Supabase',
+  'landing': 'SEO + cards, minimal JS',
+  'backend-worker': 'API + Supabase, no UI',
+}
 
 // rule package -> nuxt module name. Absent = library, install only.
 const MODULE_LIST = [
@@ -51,31 +57,113 @@ function splitSpec(spec) {
   return [spec.slice(0, at), spec.slice(at + 1)]
 }
 
-async function askProfile(cli) {
-  if (cli) {
-    if (!PROFILES.includes(cli)) {
-      console.error(`Unknown profile: ${cli} (${PROFILES.join(', ')})`)
-      process.exit(1)
-    }
-    return cli
+// User bailed out (Ctrl+C, Esc). main() turns this into one quiet line.
+class Cancelled extends Error {
+  constructor() {
+    super('cancelled')
+    this.code = 'CANCELLED'
   }
-  const rl = createInterface({ input: process.stdin, output: process.stdout })
-  const ans = await new Promise((res) =>
-    rl.question(`Profile [${PROFILES.join('/')}] (default full-stack): `, res),
-  )
-  rl.close()
-  const p = (ans || 'full-stack').trim()
-  if (!PROFILES.includes(p)) {
-    console.error(`Unknown profile: ${p}`)
-    process.exit(1)
-  }
-  return p
 }
 
+async function askProfile(cli) {
+  if (cli) {
+    if (!PROFILES.includes(cli)) throw new Error(`Unknown profile: ${cli} (${PROFILES.join(', ')})`)
+    return cli
+  }
+  // Non-interactive (piped/CI): keep the typed prompt so scripts do not hang.
+  if (!process.stdin.isTTY) {
+    const rl = createInterface({ input: process.stdin, output: process.stdout })
+    try {
+      const ans = await new Promise((resolve, reject) => {
+        let done = false
+        rl.on('SIGINT', () => {
+          if (!done) {
+            done = true
+            reject(new Cancelled())
+          }
+        })
+        rl.on('close', () => {
+          if (!done) {
+            done = true
+            resolve('')
+          }
+        })
+        rl.question(`Profile [${PROFILES.join('/')}] (default full-stack): `, (a) => {
+          if (!done) {
+            done = true
+            resolve(a)
+          }
+        })
+      })
+      const p = (ans || 'full-stack').trim()
+      if (!PROFILES.includes(p)) throw new Error(`Unknown profile: ${p}`)
+      return p
+    } finally {
+      rl.close()
+    }
+  }
+  // Interactive: arrow-key list, Enter to confirm.
+  return new Promise((resolve, reject) => {
+    let idx = 0
+    let settled = false
+    const input = process.stdin
+    const output = process.stdout
+    emitKeypressEvents(input)
+    if (input.isTTY) input.setRawMode(true)
+    output.write('\x1B[?25l')
+    output.write('Profile (up/down arrows, Enter to confirm):\n')
+    const render = (first = false) => {
+      if (!first) output.write(`\x1B[${PROFILES.length}A`)
+      for (let i = 0; i < PROFILES.length; i++) {
+        const active = i === idx
+        const line = `${active ? '❯' : ' '} ${PROFILES[i]}  (${PROFILE_HINTS[PROFILES[i]]})`
+        const painted = active ? `\x1B[36m${line}\x1B[39m` : line
+        output.write(`\x1B[0G\x1B[2K${painted}\n`)
+      }
+    }
+    render(true)
+    const cleanup = () => {
+      if (settled) return
+      settled = true
+      input.removeListener('keypress', onKey)
+      if (input.isTTY) input.setRawMode(false)
+      output.write('\x1B[?25h')
+    }
+    const cancel = () => {
+      cleanup()
+      output.write('\n')
+      reject(new Cancelled())
+    }
+    const onKey = (_str, key = {}) => {
+      if (key.name === 'up' || key.name === 'k') {
+        idx = (idx + PROFILES.length - 1) % PROFILES.length
+        render()
+      } else if (key.name === 'down' || key.name === 'j') {
+        idx = (idx + 1) % PROFILES.length
+        render()
+      } else if (key.name === 'return') {
+        cleanup()
+        output.write(`Selected: ${PROFILES[idx]}\n`)
+        resolve(PROFILES[idx])
+      } else if (key.name === 'escape' || (key.ctrl && (key.name === 'c' || key.name === 'd'))) {
+        cancel()
+      } else if (key.name === 'number' || /^[1-4]$/.test(_str || '')) {
+        const n = Number(_str)
+        if (n >= 1 && n <= PROFILES.length) {
+          idx = n - 1
+          render()
+        }
+      }
+    }
+    input.on('keypress', onKey)
+  })
+}
+
+async function main() {
 const args = process.argv.slice(2)
 if (args.includes('--help') || args.includes('-h')) {
   usage()
-  process.exit(0)
+  return
 }
 const profileFlag = args.find((a) => a.startsWith('--profile='))
 const nameArg = args.find((a) => !a.startsWith('--'))
@@ -84,8 +172,7 @@ const profile = await askProfile(profileFlag ? profileFlag.split('=')[1] : undef
 const dir = nameArg ? resolve(process.cwd(), nameArg) : process.cwd()
 const appName = nameArg || dir.split('/').filter(Boolean).pop()
 if (existsSync(dir) && readdirSync(dir).length > 0) {
-  console.error(`Refusing: ${dir} exists and is not empty.`)
-  process.exit(1)
+  throw new Error(`Refusing: ${dir} exists and is not empty.`)
 }
 mkdirSync(dir, { recursive: true })
 
@@ -288,3 +375,15 @@ console.log('')
 console.log(`Done. ${nameArg ? `${nameArg}/ has` : 'This folder now has'} Nuxt ${nuxtVersion} (${profile}), map.json, _internal/ and agent presets.`)
 console.log('Finish wiring with the agent: shadcn init, supabase init, module options.')
 console.log(nameArg ? `Next: cd ${nameArg} && npm run dev` : 'Next: npm run dev')
+}
+
+// No top-level await: cancelling mid-prompt settles the promise instead of
+// tripping Node's unsettled-TLA warning, and Cancelled exits 0 so npm stays quiet.
+main().catch((err) => {
+  if (err && err.code === 'CANCELLED') {
+    console.log('Cancelled.')
+    process.exit(0)
+  }
+  console.error(err && err.message ? err.message : err)
+  process.exit(1)
+})
