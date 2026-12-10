@@ -1,0 +1,19 @@
+{
+  "name": "create-quantoxt",
+  "version": "0.1.0",
+  "description": "Scaffold a Quantoxt Nuxt project: latest Nuxt 4, map.json, _internal/, agent presets (beta).",
+  "type": "module",
+  "bin": {
+    "create-quantoxt": "./bin.mjs"
+  },
+  "files": [
+    "bin.mjs",
+    "template"
+  ],
+  "dependencies": {
+    "quantoxt-agent-presets": "^0.1.0"
+  },
+  "scripts": {
+    "check": "node --check bin.mjs && echo ok"
+  }
+}

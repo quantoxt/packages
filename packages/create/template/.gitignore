@@ -1,0 +1,9 @@
+# Nuxt
+.nuxt
+.output
+.data
+node_modules
+
+# Secrets: keep test accounts and keys here, never commit them.
+_internal/accts.md
+_internal/*.local.md
