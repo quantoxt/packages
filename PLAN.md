@@ -12,6 +12,7 @@ How fixes and features ship here.
 
 - 0.3.3 scaffold follow-up: prepare warnings + no-exit. Shipped as 0.3.4.
 - NEXT BATCH, no. 1: fresh scaffold forces login. `localhost:3000/login` 500s ("URL and Key are required to create a Supabase client") on empty keys. Suspected cause: generated `nuxt.config.ts` omits `supabase: { redirect: false }`, so the module's default global auth redirect stays on, against our own map rule (supabase-auth). Reported 2026-12-10, not yet shaped, not yet approved. Do not fold into 0.3.4.
+- NEXT BATCH, no. 2: SEO is module-only. Studied inc-solo, quillverse, arina-reads. All three run `@nuxtjs/seo` + explicit `@nuxtjs/sitemap` + `@nuxtjs/robots`, a `site:` block, `sitemap: { exclude }` for private routes, one generic OG card (`OgImage/` template + `defineOgImage` per page), `useSeoMeta` per page, and inc-solo serves `llms.txt` from `server/routes/`. None of them sets explicit `robots:` config (module defaults serve robots.txt + sitemap link). Proposed 0.3.5 scope: A. profile-aware `sitemap.exclude` in generated nuxt.config; B. generic `OgImage/Default.takumi.vue` (takumi like arina, Workers-safe) + `defineOgImage`/`useSeoMeta` in the three template pages; C. `llms.txt` stub route (our own seo rule already requires it); D. AGENTS.md TODOs for real domain, per-page OG copy, dynamic sitemap sources. Shaped, awaiting approval.
 
 ## Proposed
 
