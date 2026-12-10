@@ -11,3 +11,6 @@ node_modules
 # Private notes with credentials (created by hand, never committed)
 _internal/accts.md
 _internal/*.local.md
+
+# Scaffolder failure log (created on install failure, never committed)
+.quantoxt-create.log
