@@ -11,13 +11,20 @@ const hasUnicode = () => {
   return l.includes('utf')
 }
 
-const colorDepth = () => 0; // Monochrome by design: no brand purple, no ANSI colour anywhere.
+const colorDepth = () => 0; // Bold stays available: it is monochrome-safe, unlike colour.
+// Off in pipes, CI, dumb terms, or under NO_COLOR, where escapes are junk.
+const boldOK = () => {
+  if (env.NO_COLOR || env.FORCE_COLOR === '0') return false;
+  if (!process.stdout.isTTY || env.TERM === 'dumb') return false;
+  return true;
+}; // Monochrome by design: no brand purple, no ANSI colour anywhere.
 // Layout (rails, glyphs, spacing) carries the structure, not hue.
 
 export const caps = {
   unicode: hasUnicode(),
   depth: colorDepth(),
   tty: Boolean(process.stdout.isTTY),
+  bold: boldOK(),
   // Plain mode: no spinners, no redraw. Logs stay readable in CI and in pipes.
   plain: Boolean(env.CI) || !process.stdout.isTTY || env.QUANTOXT_PLAIN === '1',
   cols: process.stdout.columns || 80,
@@ -71,7 +78,7 @@ export const c = {
   text: paint('text'),
   muted: paint('muted'),
   faint: paint('faint'),
-  bold: (s) => (caps.depth ? `\x1B[1m${s}\x1B[22m` : s),
+  bold: (s) => (caps.bold ? `\x1B[1m${s}\x1B[22m` : s),
   dim: (s) => (caps.depth ? `\x1B[2m${s}\x1B[22m` : s),
   under: (s) => (caps.depth ? `\x1B[4m${s}\x1B[24m` : s),
 }
@@ -217,7 +224,7 @@ export function ready(ms, app, stack) {
 
 export function section(title) {
   out('\n')
-  out(`   ${c.muted(title)}\n`)
+  out(`   ${c.bold(c.text(title))}\n`)
 }
 
 export function cmd(command, hint) {

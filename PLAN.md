@@ -13,6 +13,10 @@ How fixes and features ship here.
 - NEXT BATCH, no. 3: UI contrast. Resolved as monochrome per user call: no brand purple, no ANSI colour anywhere (depth hard 0), layout carries structure. Verified `--help` clean on both palettes paths. Proving full scaffold before pushing 0.4.3.
   (nothing else pending)
 
+- NEXT BATCH, no. 7: `--preview` flag idea (user-suggested): render masthead, picker, plan and ready cards with fake data and exit, so UI iterates in seconds without a real scaffold. Mentioned, not yet shaped, NOT approved, NOT built.
+
+- NEXT BATCH, no. 8: bold emphasis in mono UI (user: npm's own bold prefix is the model). Bold re-enabled as the only emphasis, gated to interactive TTYs (off in pipes/CI/dumb/NO_COLOR). Call sites already wrap labels in bold; no call-site changes. Direct order, building with verification before handoff.
+
 ## Proposed
 
 (nothing awaiting approval)

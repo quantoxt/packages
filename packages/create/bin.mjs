@@ -51,7 +51,7 @@ function usage() {
   ui.masthead(VERSION)
   ui.line(c.muted('npm create quantoxt@latest [app-name] [--profile=<name>]'))
   ui.line()
-  ui.line(c.muted('Profiles'))
+  ui.line(c.bold('Profiles'))
   for (const p of PROFILES) {
     ui.line(`  ${c.brand(p.padEnd(16))}${c.faint(PROFILE_HINTS[p])}`)
   }
