@@ -10,7 +10,7 @@ How fixes and features ship here.
 
 ## Inbox
 
-- NEXT BATCH, no. 3: 0.4.0 UI contrast on light terminals. Settled values, module/extra lists, and scaffolding lines wash out, not just the picker (second screenshot: plan/scaffold blocks unreadable on cream). Root guess: palette tuned for dark backgrounds only. Reported 2026-12-10, user still testing, not yet shaped.
+- NEXT BATCH, no. 3: UI contrast. Resolved as monochrome per user call: no brand purple, no ANSI colour anywhere (depth hard 0), layout carries structure. Verified `--help` clean on both palettes paths. Proving full scaffold before pushing 0.4.3.
   (nothing else pending)
 
 ## Proposed

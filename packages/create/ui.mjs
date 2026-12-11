@@ -11,14 +11,8 @@ const hasUnicode = () => {
   return l.includes('utf')
 }
 
-const colorDepth = () => {
-  if (env.NO_COLOR || env.FORCE_COLOR === '0') return 0
-  if (env.FORCE_COLOR === '3' || /truecolor|24bit/i.test(env.COLORTERM || '')) return 3
-  if (env.FORCE_COLOR === '1' || env.FORCE_COLOR === '2') return 2
-  if (!process.stdout.isTTY) return 0
-  if (env.TERM === 'dumb') return 0
-  return /-256|256color/.test(env.TERM || '') ? 2 : 2
-}
+const colorDepth = () => 0; // Monochrome by design: no brand purple, no ANSI colour anywhere.
+// Layout (rails, glyphs, spacing) carries the structure, not hue.
 
 export const caps = {
   unicode: hasUnicode(),
@@ -30,9 +24,9 @@ export const caps = {
 }
 
 // --- palette -----------------------------------------------------------------
-// Brand purple is #8b35d6 (OG card accent). Text uses a lightened #a259e8 so it
-// clears contrast on a black terminal; the solid #8b35d6 is kept for fills.
-const RGB = {
+// Palettes retired: output is monochrome (depth is always 0, so no SGR emits).
+// Tables stay for reference; layout carries the structure, not hue.
+const DARK_RGB = {
   brand: [162, 89, 232],
   brandDeep: [139, 53, 214],
   ok: [74, 222, 128],
@@ -42,7 +36,20 @@ const RGB = {
   muted: [168, 162, 158],
   faint: [120, 113, 108],
 }
-const C256 = { brand: 141, brandDeep: 98, ok: 78, err: 203, warn: 221, text: 252, muted: 248, faint: 243 }
+const DARK_256 = { brand: 141, brandDeep: 98, ok: 78, err: 203, warn: 221, text: 252, muted: 248, faint: 243 }
+const LIGHT_RGB = {
+  brand: [124, 58, 237],
+  brandDeep: [109, 40, 217],
+  ok: [22, 163, 74],
+  err: [220, 38, 38],
+  warn: [180, 83, 9],
+  text: [28, 25, 23],
+  muted: [87, 83, 78],
+  faint: [100, 95, 88],
+}
+const LIGHT_256 = { brand: 93, brandDeep: 55, ok: 34, err: 160, warn: 130, text: 234, muted: 239, faint: 241 }
+const RGB = DARK_RGB
+const C256 = DARK_256
 
 const sgr = (name) => {
   if (caps.depth === 3) {

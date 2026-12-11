@@ -48,8 +48,7 @@ explicit pass only runs if `.nuxt/tsconfig.json` is missing afterwards.
 
 | Variable | Effect |
 | --- | --- |
-| `NO_COLOR=1` | No ANSI colour. `FORCE_COLOR=0` does the same. |
-| `FORCE_COLOR=3` | Truecolor, even when piped. |
+Output is monochrome by design, so it reads the same on dark and light terminals.
 | `QUANTOXT_ASCII=1` | ASCII glyphs instead of box drawing and braille. |
 | `CI=1` | Plain mode: no spinners, no redraw, child output streamed. |
 | `QUANTOXT_PLAIN=1` | Plain mode without pretending to be CI. |
@@ -60,4 +59,4 @@ falls back to ASCII when the locale is not UTF-8.
 Flags: `--profile=<name>`, `--help`, `--version`.
 
 Beta: template and flags may change. Pin a version once you rely on it:
-`npm create quantoxt@0.4.2 my-app`.
+`npm create quantoxt@0.4.3 my-app`.
